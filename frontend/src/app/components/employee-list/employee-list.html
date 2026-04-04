@@ -1,0 +1,98 @@
+<div class="container">
+  <h2>Employee Management</h2>
+
+  <!-- Top Actions -->
+  <div class="top-bar">
+    <div class="search-box">
+      <input
+        type="text"
+        [(ngModel)]="department"
+        placeholder="Search by department"
+      />
+
+      <input
+        type="text"
+        [(ngModel)]="position"
+        placeholder="Search by position"
+      />
+
+      <button (click)="search()">Search</button>
+      <button (click)="loadEmployees()">Reset</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-success me-2" [routerLink]="['/employees/add']">
+        Add Employee
+      </button>
+
+      <button (click)="logout()" class="logout-btn">
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <table class="employee-table">
+    <thead>
+      <tr>
+        <th>Photo</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Position</th>
+        <th>Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>
+          <img
+            *ngIf="emp.employee_photo"
+            [src]="emp.employee_photo"
+            alt="photo"
+            class="avatar"
+          />
+          <span *ngIf="!emp.employee_photo">N/A</span>
+        </td>
+
+        <td>{{ emp.first_name }} {{ emp.last_name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.department || '-' }}</td>
+        <td>{{ emp.position || '-' }}</td>
+        <td>{{ emp.salary || 0 }}</td>
+
+        <td>
+          <a
+            class="view-btn"
+            [routerLink]="['/employees', emp.id]"
+          >
+            View
+          </a>
+
+          <a
+            class="edit-btn"
+            [routerLink]="['/employees/edit', emp.id]"
+          >
+            Edit
+          </a>
+
+          <button
+            class="delete-btn"
+            (click)="deleteEmployee(emp.id)"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+
+      <!-- Empty State -->
+      <tr *ngIf="employees.length === 0">
+        <td colspan="7" class="empty">
+          No employees found
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

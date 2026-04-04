@@ -9,14 +9,14 @@ services:
     depends_on:
       - backend
     environment:
-      - ANGULAR_APP_BACKEND_URL=http://backend:5001
+      - ANGULAR_APP_BACKEND_URL=http://backend:5002
 
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
     ports:
-      - '5001:5000'
+      - '5002:5002'
     depends_on:
       - mongo
     environment:
