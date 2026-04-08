@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Apollo } from 'apollo-angular';
 import { Router } from '@angular/router';
 import { LOGIN, SIGNUP } from '../graphql/operations';
@@ -6,7 +7,9 @@ import { LOGIN, SIGNUP } from '../graphql/operations';
 @Injectable({
   providedIn: 'root'
 })
-export class Auth {
+export class AuthService {
+  private platformId = inject(PLATFORM_ID);
+
   constructor(
     private apollo: Apollo,
     private router: Router
@@ -31,19 +34,28 @@ export class Auth {
   }
 
   saveToken(token: string) {
-    localStorage.setItem('token', token);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('token', token);
+    }
   }
-
   getToken(): string | null {
-    return localStorage.getItem('token');
+    if (isPlatformBrowser(this.platformId)) {
+      return localStorage.getItem('token');
+    }
+    return null;
   }
 
   isLoggedIn(): boolean {
-    return !!localStorage.getItem('token');
+    if (isPlatformBrowser(this.platformId)) {
+      return !!localStorage.getItem('token');
+    }
+    return false;
   }
 
   logout() {
-    localStorage.removeItem('token');
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('token');
+    }
     this.router.navigate(['/login']);
   }
 }

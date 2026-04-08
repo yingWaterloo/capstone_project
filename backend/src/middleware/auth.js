@@ -10,7 +10,8 @@ function auth(token) {
       ? token.split(' ')[1]
       : token;
 
-    return jwt.verify(cleanToken, process.env.JWT_SECRET);
+    const decoded = jwt.verify(cleanToken, process.env.JWT_SECRET);
+    return decoded;
   } catch (error) {
     throw new Error('Invalid or expired token');
   }

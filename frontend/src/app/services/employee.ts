@@ -23,11 +23,11 @@ export class EmployeeService {
   }
 
   getEmployeeById(id: string) {
-    return this.apollo.watchQuery<any>({
+    return this.apollo.query<any>({
       query: GET_EMPLOYEE_BY_ID,
       variables: { id },
       fetchPolicy: 'network-only'
-    }).valueChanges;
+    });
   }
 
   addEmployee(employee: any) {

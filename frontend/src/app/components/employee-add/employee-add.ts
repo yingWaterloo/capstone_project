@@ -24,30 +24,39 @@ export class EmployeeAddComponent {
       last_name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       gender: ['Other'],
-      department: [''],
-      position: [''],
       designation: [''],
       salary: [0],
       date_of_joining: [''],
+      department: [''],
+      position: [''],
       employee_photo: ['']
     });
   }
 
   onSubmit() {
     this.errorMessage = '';
+    console.log('Save Employee clicked');
+    console.log('Form value:', this.employeeForm.value);
 
     if (this.employeeForm.invalid) {
+      console.log('Form invalid');
       this.employeeForm.markAllAsTouched();
+      this.errorMessage = 'Please fill in all required fields correctly.';
       return;
     }
 
     this.employeeService.addEmployee(this.employeeForm.value).subscribe({
-      next: () => {
+      next: (result: any) => {
+        console.log('Add employee success:', result);
+        alert('Employee added successfully');
         this.router.navigate(['/employees']);
       },
       error: (err) => {
-        console.error(err);
-        this.errorMessage = err?.message || 'Failed to add employee';
+        console.error('Add employee error:', err);
+        this.errorMessage =
+          err?.graphQLErrors?.[0]?.message ||
+          err?.message ||
+          'Failed to add employee';
       }
     });
   }

@@ -8,8 +8,7 @@ services:
       - '4200:4200'
     depends_on:
       - backend
-    environment:
-      - ANGULAR_APP_BACKEND_URL=http://backend:5002
+    
 
   backend:
     build:
@@ -21,6 +20,7 @@ services:
       - mongo
     environment:
       - MONGO_URI=mongodb://mongo:27017/mydatabase
+      - JWT_SECRET=yourSecretKey
 
   mongo:
     image: mongo
