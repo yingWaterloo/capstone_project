@@ -10,7 +10,12 @@ import { join } from 'node:path';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({
+  allowedHosts: [
+    'orange-xylophone-5vgqvrv4ghvqq9-4200.app.github.dev',
+    'localhost'
+  ]
+});
 
 /**
  * Example Express Rest API endpoints can be defined here.

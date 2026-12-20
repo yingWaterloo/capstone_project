@@ -31,7 +31,7 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": []
+              "allowedHosts": ["orange-xylophone-5vgqvrv4ghvqq9-4200.app.github.dev"]
             },
             "ssr": {
               "entry": "src/server.ts"
@@ -65,7 +65,8 @@
           "options": {
             "host": "0.0.0.0",
             "port": 4200,
-            "allowedHosts": ["localhost"]
+            "proxyConfig": "proxy.conf.json",
+            "allowedHosts": ["orange-xylophone-5vgqvrv4ghvqq9-4200.app.github.dev"]
           },
           "builder": "@angular/build:dev-server",
           "configurations": {

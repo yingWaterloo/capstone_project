@@ -29,7 +29,7 @@ export const graphqlProvider = provideApollo(() => {
   return {
     link: authLink.concat(
       httpLink.create({
-        uri: 'http://localhost:5002/graphql'
+        uri: '/graphql'
       })
     ),
     cache: new InMemoryCache()
