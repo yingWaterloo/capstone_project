@@ -31,7 +31,11 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": ["orange-xylophone-5vgqvrv4ghvqq9-4200.app.github.dev"]
+              "allowedHosts": [
+                "orange-xylophone-5vgqvrv4ghvqq9-4200.app.github.dev",
+                "localhost",
+                "127.0.0.1"
+              ]
             },
             "ssr": {
               "entry": "src/server.ts"
@@ -48,7 +52,7 @@
                 {
                   "type": "anyComponentStyle",
                   "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumError": "4kB"
                 }
               ],
               "outputHashing": "all"
@@ -66,7 +70,11 @@
             "host": "0.0.0.0",
             "port": 4200,
             "proxyConfig": "proxy.conf.json",
-            "allowedHosts": ["orange-xylophone-5vgqvrv4ghvqq9-4200.app.github.dev"]
+            "allowedHosts": [
+              "orange-xylophone-5vgqvrv4ghvqq9-4200.app.github.dev",
+              "localhost",
+              "127.0.0.1"
+            ]
           },
           "builder": "@angular/build:dev-server",
           "configurations": {
@@ -82,7 +90,6 @@
         "test": {
           "builder": "@angular/build:unit-test"
         }
-       
       }
     }
   }

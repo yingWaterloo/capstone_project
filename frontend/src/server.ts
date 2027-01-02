@@ -13,7 +13,8 @@ const app = express();
 const angularApp = new AngularNodeAppEngine({
   allowedHosts: [
     'orange-xylophone-5vgqvrv4ghvqq9-4200.app.github.dev',
-    'localhost'
+    'localhost',
+    '127.0.0.1'
   ]
 });
 
